@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced marine color palette with more vibrant ocean colors */
+  --background: oklch(1 0 0); /* Pure white background */
+  --foreground: oklch(0.2 0.02 220); /* Deep ocean blue-gray text */
+  --card: oklch(0.98 0.01 200); /* Subtle blue-tinted white cards */
+  --card-foreground: oklch(0.25 0.02 220); /* Deep ocean text on cards */
+  --popover: oklch(0.99 0.005 200); /* Subtle blue-tinted popover */
+  --popover-foreground: oklch(0.25 0.02 220); /* Deep ocean popover text */
+  --primary: oklch(0.5 0.2 180); /* Vibrant teal-cyan primary */
+  --primary-foreground: oklch(1 0 0); /* Pure white on primary */
+  --secondary: oklch(0.45 0.18 200); /* Ocean blue secondary */
+  --secondary-foreground: oklch(1 0 0); /* White on secondary */
+  --muted: oklch(0.96 0.01 200); /* Very light blue-tinted muted */
+  --muted-foreground: oklch(0.5 0.02 220); /* Medium ocean blue muted text */
+  --accent: oklch(0.6 0.25 160); /* Bright emerald accent */
+  --accent-foreground: oklch(1 0 0); /* White on accent */
+  --destructive: oklch(0.65 0.3 15); /* Coral red for warnings */
+  --destructive-foreground: oklch(1 0 0); /* White on destructive */
+  --border: oklch(0.9 0.01 200); /* Light blue-tinted borders */
+  --input: oklch(0.99 0.005 200); /* Subtle blue-tinted input */
+  --ring: oklch(0.5 0.2 180 / 0.3); /* Teal ring with transparency */
+  --chart-1: oklch(0.5 0.2 180); /* Teal chart color */
+  --chart-2: oklch(0.6 0.25 160); /* Emerald chart color */
+  --chart-3: oklch(0.45 0.18 200); /* Ocean blue chart color */
+  --chart-4: oklch(0.7 0.2 280); /* Purple-blue chart color */
+  --chart-5: oklch(0.65 0.3 15); /* Coral chart color */
+  --radius: 0.75rem; /* Increased border radius for modern look */
+  --sidebar: oklch(0.97 0.01 200); /* Light blue-tinted sidebar */
+  --sidebar-foreground: oklch(0.25 0.02 220); /* Deep ocean sidebar text */
+  --sidebar-primary: oklch(0.5 0.2 180); /* Teal sidebar primary */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White sidebar primary text */
+  --sidebar-accent: oklch(0.6 0.25 160); /* Emerald sidebar accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White sidebar accent text */
+  --sidebar-border: oklch(0.9 0.01 200); /* Light blue sidebar border */
+  --sidebar-ring: oklch(0.5 0.2 180 / 0.3); /* Teal sidebar ring */
+}
+
+.dark {
+  /* Enhanced dark mode with deeper ocean colors and better contrast */
+  --background: oklch(0.05 0.03 220); /* Deep midnight ocean */
+  --foreground: oklch(0.95 0.01 180); /* Bright cyan-tinted white */
+  --card: oklch(0.08 0.03 220); /* Slightly lighter deep ocean */
+  --card-foreground: oklch(0.95 0.01 180); /* Bright cyan-tinted card text */
+  --popover: oklch(0.08 0.03 220); /* Deep ocean popover */
+  --popover-foreground: oklch(0.95 0.01 180); /* Bright popover text */
+  --primary: oklch(0.7 0.25 180); /* Bright teal for dark mode */
+  --primary-foreground: oklch(0.05 0.03 220); /* Deep ocean on primary */
+  --secondary: oklch(0.15 0.03 220); /* Darker ocean secondary */
+  --secondary-foreground: oklch(0.95 0.01 180); /* Bright secondary text */
+  --muted: oklch(0.12 0.03 220); /* Dark ocean muted */
+  --muted-foreground: oklch(0.7 0.02 200); /* Light blue-gray muted text */
+  --accent: oklch(0.75 0.3 160); /* Bright emerald accent for dark */
+  --accent-foreground: oklch(0.05 0.03 220); /* Deep ocean on accent */
+  --destructive: oklch(0.6 0.25 15); /* Coral red for dark mode */
+  --destructive-foreground: oklch(0.95 0.05 15); /* Light coral text */
+  --border: oklch(0.15 0.03 220); /* Dark ocean borders */
+  --input: oklch(0.12 0.03 220); /* Dark ocean input */
+  --ring: oklch(0.7 0.25 180 / 0.4); /* Bright teal ring */
+  --chart-1: oklch(0.7 0.25 180); /* Bright teal chart */
+  --chart-2: oklch(0.75 0.3 160); /* Bright emerald chart */
+  --chart-3: oklch(0.8 0.2 70); /* Bright lime chart */
+  --chart-4: oklch(0.75 0.25 280); /* Bright purple chart */
+  --chart-5: oklch(0.75 0.3 15); /* Bright coral chart */
+  --sidebar: oklch(0.06 0.03 220); /* Very deep ocean sidebar */
+  --sidebar-foreground: oklch(0.95 0.01 180); /* Bright sidebar text */
+  --sidebar-primary: oklch(0.7 0.25 180); /* Bright teal sidebar primary */
+  --sidebar-primary-foreground: oklch(0.05 0.03 220); /* Deep ocean sidebar primary text */
+  --sidebar-accent: oklch(0.15 0.03 220); /* Dark ocean sidebar accent */
+  --sidebar-accent-foreground: oklch(0.95 0.01 180); /* Bright sidebar accent text */
+  --sidebar-border: oklch(0.15 0.03 220); /* Dark ocean sidebar border */
+  --sidebar-ring: oklch(0.7 0.25 180 / 0.4); /* Bright teal sidebar ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced ocean-themed animations and visual effects */
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-0.5deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-12px) rotate(1deg) scale(1.02);
+  }
+  66% {
+    transform: translateY(6px) rotate(-1deg) scale(0.98);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes gradient-xy {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(20, 184, 166, 0.6), 0 0 60px rgba(20, 184, 166, 0.3);
+  }
+}
+
+.animate-wave {
+  animation: wave 4s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+.animate-ripple {
+  animation: ripple 0.8s ease-out;
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 3s ease infinite;
+}
+.animate-gradient-xy {
+  background-size: 400% 400%;
+  animation: gradient-xy 8s ease infinite;
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Enhanced ocean gradient backgrounds with more depth */
+.ocean-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.4 0.2 200) 0%,
+    oklch(0.5 0.25 180) 25%,
+    oklch(0.45 0.2 160) 50%,
+    oklch(0.6 0.15 200) 75%,
+    oklch(0.35 0.15 220) 100%
+  );
+}
+
+.ocean-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    oklch(0.05 0.03 220) 0%,
+    oklch(0.08 0.04 200) 25%,
+    oklch(0.06 0.03 180) 50%,
+    oklch(0.1 0.04 200) 75%,
+    oklch(0.04 0.02 240) 100%
+  );
+}
+
+/* Added glass morphism effects */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced shadow system */
+.shadow-3xl {
+  box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.shadow-ocean {
+  box-shadow: 0 20px 40px -12px rgba(20, 184, 166, 0.3), 0 8px 16px -4px rgba(20, 184, 166, 0.1);
+}
+
+.shadow-coral {
+  box-shadow: 0 20px 40px -12px rgba(239, 68, 68, 0.3), 0 8px 16px -4px rgba(239, 68, 68, 0.1);
+}
+
+/* Scroll animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* Interactive hover effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.95 0.01 200);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, oklch(0.5 0.2 180), oklch(0.6 0.25 160));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, oklch(0.45 0.22 180), oklch(0.55 0.27 160));
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: oklch(0.12 0.03 220);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, oklch(0.7 0.25 180), oklch(0.75 0.3 160));
+}
